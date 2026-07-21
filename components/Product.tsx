@@ -2,10 +2,13 @@
 import React from 'react';
 import Image from "next/image";
 import Link from "next/link"
-
+import {useCartStore} from "@/store/cartStore";
 
 function Product ({product}){
 
+    const test = useCartStore(state => state.items)
+    const addCart = useCartStore((state) => state.addCart);
+const productID = product.id
 
     //const addProduct = useCartStore((state) => state.addToCart);
 
@@ -33,7 +36,7 @@ function Product ({product}){
 
             </div>
         </Link>
-            <button className="product-card__button" >Добавить</button>
+            <button className="product-card__button" onClick={()=>{ addCart(productID)}} >Добавить</button>
 
 
         </article>

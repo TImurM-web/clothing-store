@@ -1,6 +1,9 @@
 import {pool} from "@/lib/db";
-
-export async function getProducts (searchParams) {
+type SearchParams = {
+    sort?: string;
+    category?: string;
+};
+export async function getProducts (searchParams:SearchParams) {
     type Sort =
         | "popular"
         | "new"
